@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Prediction Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="title-icon">🗓️</span>
+                    Weekly Prediction
+                </h1>
+                <button class="view-chart-btn secondary-btn weekly-nav-btn" id="backToDashboardBtn">
+                    ← Back to Dashboard
+                </button>
+            </div>
+            <form id="symbolForm" class="symbol-form">
+                <label for="symbolInput">Stock Symbol</label>
+                <input
+                    type="text"
+                    id="symbolInput"
+                    value="{{ default_symbol|default('SPY') }}"
+                    maxlength="10"
+                    placeholder="e.g. SPY, GOOGL, AAPL"
+                    autocomplete="off"
+                />
+                <button type="submit" id="symbolSubmit">Load Weekly</button>
+            </form>
+        </header>
+
+        <main class="dashboard">
+            <div class="card stock-card">
+                <div class="card-header">
+                    <h2 class="card-title" id="weeklySymbolTitle">--</h2>
+                    <span class="card-subtitle" id="weeklySubtitle">Weekly Model Forecast</span>
+                </div>
+
+                <div class="price-section">
+                    <div class="current-price-label">Next Week Avg Close</div>
+                    <div class="current-price">
+                        <span class="price-value" id="nextWeekAvgClose">--</span>
+                        <span class="price-currency">USD</span>
+                    </div>
+                    <div class="prediction-confidence" id="selectedModelClose">Best Model: --</div>
+                    <div class="prediction-confidence" id="closeR2Info">R²: --</div>
+                </div>
+
+                <div class="prediction-section">
+                    <div class="prediction-label">Next Week Avg High</div>
+                    <div class="predicted-price">
+                        <span class="price-value" id="nextWeekAvgHigh">--</span>
+                        <span class="price-currency">USD</span>
+                    </div>
+                    <div class="prediction-confidence" id="selectedModelHigh">Selected Model (High): --</div>
+                    <div class="prediction-confidence" id="highR2Info">R²: --</div>
+                </div>
+
+                <div class="prediction-section">
+                    <div class="prediction-label">Next Week Avg Low</div>
+                    <div class="predicted-price">
+                        <span class="price-value" id="nextWeekAvgLow">--</span>
+                        <span class="price-currency">USD</span>
+                    </div>
+                    <div class="prediction-confidence" id="selectedModelLow">Selected Model (Low): --</div>
+                    <div class="prediction-confidence" id="lowR2Info">R²: --</div>
+                </div>
+
+                <div class="prediction-confidence" id="weeklyConfidence">Forecast Week: --</div>
+                <div class="prediction-confidence" id="weeklyCommonR2">Average Confidence: --</div>
+                <div class="prediction-confidence" id="selectedModelSummary">Selected Models: --</div>
+            </div>
+            <div class="card info-card">
+                <h3 class="card-title">Model Comparison (Weekly)</h3>
+                <div class="weekly-table-wrap">
+                    <table class="weekly-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Pred Avg Close</th>
+                                <th>Pred Avg High</th>
+                                <th>Pred Avg Low</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weeklyModelsBody">
+                            <tr>
+                                <td colspan="4">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="prediction-confidence" id="xgboostSkipNote"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        window.DEFAULT_SYMBOL = "{{ default_symbol|default('SPY') }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/weekly.js') }}?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKET ETF Real-time Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with connection status -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="title-icon">📈</span>
+                    MARKET ETF Dashboardç
+                </h1>
+                <div class="connection-status">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span class="status-text" id="statusText">Connecting...</span>
+                </div>
+            </div>
+            <form id="symbolForm" class="symbol-form">
+                <label for="symbolInput">Stock Symbol</label>
+                <input
+                    type="text"
+                    id="symbolInput"
+                    value="{{ default_symbol|default('SPY') }}"
+                    maxlength="10"
+                    placeholder="e.g. SPY, GOOGL, AAPL"
+                    autocomplete="off"
+                />
+                <button type="submit" id="symbolSubmit">Load</button>
+            </form>
+        </header>
+
+        <!-- Main dashboard content -->
+        <main class="dashboard">
+            <!-- SPY Stock Card -->
+            <div class="card stock-card" id="spyCard">
+                <div class="card-header">
+                    <h2 class="card-title" id="symbolTitle">Stock</h2>
+                    <span class="card-subtitle" id="symbolSubtitle">S&P 500 ETF Trust</span>
+                </div>
+                
+                <div class="price-section">
+                    <div class="current-price-label">Current Price</div>
+                    <div class="current-price" id="currentPrice">
+                        <span class="price-value">--</span>
+                        <span class="price-currency">USD</span>
+                    </div>
+                    <div class="price-timestamp" id="priceTimestamp">--</div>
+                </div>
+
+                <div class="prediction-section">
+                    <div class="prediction-label">
+                        <span>Predicted Close</span>
+                        <span class="info-icon" title="Linear Regression prediction based on 60-day trend">!</span>
+                    </div>
+                    <div class="predicted-price" id="predictedPrice">
+                        <span class="price-value">--</span>
+                        <span class="price-currency">USD</span>
+                    </div>
+                    <div class="prediction-change" id="predictionChange">--</div>
+                    <div class="prediction-confidence" id="predictionConfidence">--</div>
+                </div>
+
+                <button class="view-chart-btn" id="viewChartBtn">
+                    📊 View History
+                </button>
+                <div class="month-controls">
+                    <button type="button" id="prevMonthBtn">Previous Month</button>
+                    <span id="monthLabel">Current Month</span>
+                    <button type="button" id="nextMonthBtn">Next Month</button>
+                </div>
+                <button class="view-chart-btn secondary-btn" id="weeklyPageBtn">
+                    🗓️ Weekly Prediction
+                </button>
+            </div>
+
+            <!-- System Info Card -->
+            <div class="card info-card">
+                <h3 class="card-title">System Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Data Source</span>
+                        <span class="info-value">Twelve Data API</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Update Frequency</span>
+                        <span class="info-value">Real-time</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Selected Model</span>
+                        <span class="info-value" id="selectedModelInfo">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Training Window</span>
+                        <span class="info-value">365 Days</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Linear Predicted</span>
+                        <span class="info-value" id="linearR2Info">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ridge Predicted</span>
+                        <span class="info-value" id="ridgeR2Info">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">RandomForest Predicted</span>
+                        <span class="info-value" id="randomForestR2Info">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">XGBoost Predicted</span>
+                        <span class="info-value" id="xgboostR2Info">--</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chart Modal -->
+        <div class="modal" id="chartModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="chartTitle">SPY • Current Month (Daily Close)</h2>
+                    <button class="close-btn" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        window.DEFAULT_SYMBOL = "{{ default_symbol|default('SPY') }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=8"></script>
+
+
+</body>
+</html>

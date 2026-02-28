@@ -1,0 +1,6 @@
+DB_HOST=localhost
+DB_PORT=5433
+DB_NAME=stockdb
+DB_USER=admin
+DB_PASSWORD=Nirmal123
+LOGIN_ENABLED=true
